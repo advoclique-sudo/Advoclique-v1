@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ADVOCLIQUE | Marketing Jurídico para Advogados</title>
+  <meta name="description" content="Especialistas em marketing jurídico. Transformamos a presença digital de advogados e escritórios em posicionamento, autoridade e oportunidades reais."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* =========================================
+       RESET & BASE
+    ========================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #1a2744;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+    ul { list-style: none; }
+    input, textarea, select { font-family: inherit; }
+
+    /* =========================================
+       DESIGN TOKENS — ADVOCLIQUE BRAND
+    ========================================= */
+    :root {
+      --blue:         #1855D4;   /* primary royal blue */
+      --blue-bright:  #1E6AF0;   /* brighter blue */
+      --blue-dark:    #0d3da8;   /* deep blue */
+      --blue-deeper:  #082b7a;   /* very deep blue */
+      --navy:         #071840;   /* almost black navy */
+      --navy-dark:    #040e2b;   /* darkest navy */
+      --blue-light:   #e8f0fd;   /* very light blue bg */
+      --blue-pale:    #f0f5ff;   /* softest blue tint */
+      --white:        #ffffff;
+      --text-dark:    #071840;
+      --text-mid:     #2d4070;
+      --text-soft:    #5a6f9a;
+      --text-lighter: #8fa3c8;
+      --border:       #d8e3f5;
+      --border-blue:  rgba(24,85,212,0.2);
+      --radius-sm:    6px;
+      --radius-md:    12px;
+      --radius-lg:    20px;
+      --shadow-blue:  0 8px 40px rgba(24,85,212,0.2);
+      --shadow-card:  0 4px 32px rgba(7,24,64,0.1);
+      --transition:   0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* =========================================
+       UTILITY
+    ========================================= */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(24,85,212,0.1); border: 1px solid rgba(24,85,212,0.25);
+      color: var(--blue); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 20px;
+    }
+    .section-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    .highlight { color: var(--blue); }
+    .highlight-white { color: var(--white); }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+    .section-title-white { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--white); margin-bottom: 16px; }
+    .section-sub { font-size: 1.05rem; color: var(--text-soft); max-width: 600px; line-height: 1.8; }
+    .section-sub-white { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 600px; line-height: 1.8; }
+    .divider-blue { width: 60px; height: 4px; background: linear-gradient(90deg, var(--blue), var(--blue-bright)); border-radius: 2px; margin: 20px 0 28px; }
+    .divider-white { width: 60px; height: 4px; background: rgba(255,255,255,0.5); border-radius: 2px; margin: 20px 0 28px; }
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em;
+      padding: 14px 30px; border-radius: var(--radius-sm);
+      cursor: pointer; border: none; transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, var(--blue-bright) 0%, var(--blue-dark) 100%);
+      color: var(--white); box-shadow: 0 4px 20px rgba(24,85,212,0.4);
+    }
+    .btn-blue:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(24,85,212,0.55); filter: brightness(1.08); }
+    .btn-white {
+      background: var(--white); color: var(--blue);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+    .btn-outline-blue {
+      background: transparent; color: var(--blue);
+      border: 2px solid var(--blue);
+    }
+    .btn-outline-blue:hover { background: var(--blue); color: var(--white); box-shadow: var(--shadow-blue); }
+    .btn-outline-white {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+    .btn-whatsapp {
+      background: #1aad54; color: var(--white);
+      box-shadow: 0 4px 20px rgba(26,173,84,0.3);
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,173,84,0.45); filter: brightness(1.08); }
+
+    /* =========================================
+       ANNOUNCEMENT BAR
+    ========================================= */
+    #announcement-bar {
+      background: linear-gradient(90deg, var(--blue-deeper), var(--blue) 50%, var(--blue-deeper));
+      padding: 10px 24px;
+      text-align: center; font-size: 0.88rem; color: rgba(255,255,255,0.9);
+    }
+    #announcement-bar .bar-inner {
+      display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+    }
+    #announcement-bar .bar-btn {
+      background: var(--white); color: var(--blue);
+      font-weight: 800; font-size: 0.78rem;
+      padding: 5px 16px; border-radius: 4px; letter-spacing: 0.05em;
+      text-transform: uppercase; cursor: pointer; border: none; flex-shrink: 0;
+    }
+    #announcement-bar .bar-btn:hover { background: var(--blue-light); }
+
+    /* =========================================
+       HEADER / NAV
+    ========================================= */
+    #header {
+      position: fixed; top: 41px; left: 0; right: 0; z-index: 999;
+      transition: var(--transition);
+    }
+    #header.scrolled {
+      top: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(7,24,64,0.1);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; gap: 24px;
+    }
+    .logo { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+    .logo-mark { display:none; }
+    /* when header scrolls to white bg, keep logo visible with blue box */
+    #header.scrolled
+    .logo-divider {
+      width: 1px; height: 32px;
+      background: linear-gradient(to bottom, transparent, rgba(24,85,212,0.25), transparent);
+    }
+    .logo-text { line-height: 1; }
+    .logo-name {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 1.22rem; font-weight: 700;
+      color: var(--white); letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.35s ease;
+    }
+    #header.scrolled .logo-name { color: var(--navy); }
+    .logo-name-white {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 1.22rem; font-weight: 700;
+      color: var(--white); letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .logo-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem; color: rgba(255,255,255,0.6);
+      letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+      margin-top: 3px; transition: color 0.35s ease;
+    }
+    #header.scrolled .logo-sub { color: var(--blue); }
+    .logo-sub-white {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem; color: rgba(255,255,255,0.6);
+      letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+      margin-top: 3px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a {
+      padding: 8px 13px; color: rgba(255,255,255,0.8); font-size: 0.88rem;
+      font-weight: 600; border-radius: var(--radius-sm); letter-spacing: 0.01em;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+    #header.scrolled .nav-links a { color: var(--text-mid); }
+    #header.scrolled .nav-links a:hover { color: var(--blue); background: var(--blue-pale); }
+    .nav-socials { display: flex; align-items: center; gap: 8px; }
+    .nav-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7); font-size: 0.9rem;
+      border: 1.5px solid rgba(255,255,255,0.25); transition: var(--transition);
+    }
+    .nav-icon:hover { color: var(--white); border-color: rgba(255,255,255,0.6); }
+    #header.scrolled .nav-icon { color: var(--text-soft); border-color: var(--border); }
+    #header.scrolled .nav-icon:hover { color: var(--blue); border-color: var(--blue); background: var(--blue-pale); }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: rgba(255,255,255,0.8); border-radius: 2px; transition: var(--transition); }
+    #header.scrolled .hamburger span { background: var(--navy); }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy); z-index: 998;
+      flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-size: 1.4rem; font-family: 'Playfair Display', serif; color: var(--white); font-weight: 700; padding: 8px 20px; border-radius: var(--radius-sm); }
+    .mobile-nav a:hover { color: var(--blue-bright); background: rgba(255,255,255,0.05); }
+    .mobile-nav-close { position: absolute; top: 24px; right: 24px; font-size: 1.4rem; color: rgba(255,255,255,0.5); cursor: pointer; }
+    .mobile-nav-close:hover { color: var(--white); }
+
+    /* =========================================
+       HERO
+    ========================================= */
+    #hero {
+      min-height: 100vh; padding: 180px 0 120px;
+      position: relative; display: flex; align-items: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy) 40%, var(--blue-deeper) 70%, var(--blue-dark) 100%);
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-radial {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 65% 45%, rgba(30,106,240,0.3) 0%, transparent 65%),
+                  radial-gradient(ellipse 40% 50% at 5% 80%, rgba(24,85,212,0.2) 0%, transparent 50%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 8px 18px; border-radius: 100px; margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-badge i { color: #60b3ff; }
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800; color: var(--white); margin-bottom: 22px; line-height: 1.1;
+    }
+    .hero-title .line-blue {
+      display: inline-block;
+      position: relative;
+      color: var(--white);
+      padding: 0 12px;
+      margin-left: -12px;
+      z-index: 1;
+      cursor: default;
+    }
+    .hero-title .line-blue::before {
+      content: '';
+      position: absolute;
+      bottom: 0px;
+      left: 0;
+      right: 0;
+      height: 42%;
+      background: linear-gradient(105deg, #1E6AF0 0%, #1855D4 100%);
+      border-radius: 8px;
+      z-index: -1;
+      transition: height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                  bottom  0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.45s ease;
+    }
+    .hero-title .line-blue:hover::before {
+      height: 114%;
+      bottom: -7%;
+      box-shadow: 0 0 32px rgba(30, 106, 240, 0.6);
+    }
+    .hero-subtitle {
+      font-size: 1.1rem; color: rgba(255,255,255,0.72); line-height: 1.8;
+      margin-bottom: 40px; max-width: 520px;
+    }
+    .hero-subtitle strong { color: rgba(255,255,255,0.95); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
+    .hero-proof {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px; border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+    }
+    .hero-proof-icon {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: #93d0ff; font-size: 1rem;
+    }
+    .hero-proof-text { font-size: 0.88rem; color: rgba(255,255,255,0.65); }
+    .hero-proof-text strong { color: var(--white); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+
+    /* Hero Visual */
+    .hero-visual { position: relative; }
+    .hero-main-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-lg); padding: 36px;
+      backdrop-filter: blur(20px); box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      position: relative; overflow: hidden;
+    }
+    .hero-main-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    }
+    .hero-card-label {
+      font-size: 0.72rem; color: rgba(255,255,255,0.55);
+      letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+      margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+    }
+    .hero-card-label::before { content: ''; width: 18px; height: 1px; background: rgba(255,255,255,0.4); }
+    .hero-metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero-metric {
+      padding: 18px; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .hero-metric-val {
+      font-family: 'Playfair Display', serif; font-size: 1.9rem;
+      font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 5px;
+    }
+    .hero-metric-lbl { font-size: 0.77rem; color: rgba(255,255,255,0.55); font-weight: 500; }
+    .hero-bar-wrap { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .hero-bar-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+    .hero-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; }
+    .hero-bar-fill { height: 100%; width: 78%; background: linear-gradient(90deg, #60b3ff, #93d0ff); border-radius: 8px; }
+    .hero-bar-pct { font-size: 0.75rem; color: #93d0ff; text-align: right; margin-top: 5px; font-weight: 700; }
+    .hero-float-card {
+      position: absolute; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius-md);
+      padding: 14px 18px; backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .hero-float-1 { bottom: -30px; left: -44px; display: flex; align-items: center; gap: 12px; }
+    .hero-float-2 { top: -24px; right: -24px; text-align: center; min-width: 140px; }
+    .float-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); color: #93d0ff;
+      display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+    }
+    .float-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .float-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.6); }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2;
+    }
+    .scroll-cue span { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .scroll-dot { width: 28px; height: 44px; border: 1.5px solid rgba(255,255,255,0.25); border-radius: 14px; position: relative; }
+    .scroll-dot::after {
+      content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 8px; background: rgba(255,255,255,0.6); border-radius: 2px;
+      animation: scrollPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100% { top: 6px; opacity: 1; } 50% { top: 20px; opacity: 0.2; } }
+
+    /* =========================================
+       BRAND STRIP
+    ========================================= */
+    #brand-strip {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+    .strip-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 32px; }
+    .strip-label { font-size: 0.78rem; color: var(--text-lighter); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+    .strip-items { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: center; }
+    .strip-item { font-size: 0.9rem; font-weight: 700; color: var(--text-lighter); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* =========================================
+       METHODOLOGY
+    ========================================= */
+    /* METHODOLOGY CSS REPLACED */
+    /* SERVICES
+    ========================================= */
+    #services {
+      padding: 120px 0;
+      background: var(--white);
+    }
+    .services-header { margin-bottom: 60px; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .service-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--radius-md); padding: 30px 24px;
+      transition: var(--transition); position: relative; overflow: hidden;
+      box-shadow: 0 2px 16px rgba(7,24,64,0.05);
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--blue-dark));
+      transform: scaleX(0); transform-origin: left; transition: var(--transition);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(24,85,212,0.3); box-shadow: var(--shadow-blue); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: var(--radius-md);
+      background: var(--blue-light); border: 1.5px solid var(--border-blue);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue); font-size: 1.3rem; margin-bottom: 18px;
+    }
+    .service-title { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .service-desc { font-size: 0.86rem; color: var(--text-soft); line-height: 1.75; margin-bottom: 14px; }
+    .service-benefit { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; color: var(--blue); font-weight: 700; }
+    .service-benefit i { margin-top: 3px; font-size: 0.68rem; }
+
+    /* =========================================
+       AUTHORITY — DARK BLUE
+    ========================================= */
+    #authority {
+      padding: 120px 0;
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy) 50%, var(--blue-deeper) 100%);
+      position: relative; overflow: hidden;
+    }
+    .authority-glow {
+      position: absolute; width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,106,240,0.15) 0%, transparent 70%);
+      top: -200px; right: -200px; pointer-events: none;
+    }
+    .authority-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+    .authority-list { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .authority-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 18px; border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      transition: var(--transition);
+    }
+    .authority-item:hover { border-color: rgba(96,179,255,0.3); background: rgba(30,106,240,0.12); }
+    .authority-item-icon {
+      width: 42px; height: 42px; border-radius: var(--radius-sm); flex-shrink: 0;
+      background: rgba(30,106,240,0.2); color: #93d0ff;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .authority-item h4 { font-size: 0.95rem; color: var(--white); font-weight: 700; margin-bottom: 4px; }
+    .authority-item p { font-size: 0.84rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+    .authority-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stat-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md); padding: 32px 22px; text-align: center;
+      transition: var(--transition); backdrop-filter: blur(10px);
+    }
+    .stat-card:hover { background: rgba(30,106,240,0.2); border-color: rgba(96,179,255,0.3); transform: translateY(-4px); }
+    .stat-icon { font-size: 2rem; color: #93d0ff; margin-bottom: 12px; }
+    .stat-val { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--white); line-height: 1.35; margin-bottom: 8px; }
+    .stat-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+    /* =========================================
+       CASES
+    ========================================= */
+    #cases {
+      padding: 120px 0;
+      background: var(--blue-pale);
+    }
+    .cases-header { margin-bottom: 60px; text-align: center; }
+    .cases-header .section-sub { margin: 0 auto 40px; }
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .case-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px 28px; position: relative; overflow: hidden;
+      transition: var(--transition); box-shadow: var(--shadow-card);
+    }
+    .case-card:hover { transform: translateY(-6px); border-color: rgba(24,85,212,0.3); box-shadow: var(--shadow-blue); }
+    .case-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--blue-dark));
+    }
+    .case-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--blue); background: var(--blue-light);
+      border: 1px solid var(--border-blue); padding: 4px 12px; border-radius: 4px;
+      margin-bottom: 18px;
+    }
+    .case-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+    .case-desc { font-size: 0.88rem; color: var(--text-soft); line-height: 1.75; margin-bottom: 22px; }
+    .case-metrics { display: flex; gap: 16px; }
+    .case-metric { text-align: center; }
+    .case-metric-val { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; color: var(--blue); line-height: 1; }
+    .case-metric-lbl { font-size: 0.72rem; color: var(--text-soft); margin-top: 3px; }
+    .case-sep { width: 1px; background: var(--border); }
+
+    /* =========================================
+       ABOUT
+    ========================================= */
+
+    /* =========================================
+       TESTIMONIALS
+    ========================================= */
+    #testimonials {
+      padding: 120px 0;
+      background: var(--blue-pale);
+    }
+    .test-header { text-align: center; margin-bottom: 60px; }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .test-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px 30px;
+      transition: var(--transition); box-shadow: var(--shadow-card);
+    }
+    .test-card:hover { transform: translateY(-4px); border-color: rgba(24,85,212,0.3); box-shadow: var(--shadow-blue); }
+    .test-quote-mark {
+      font-family: 'Playfair Display', serif; font-size: 5rem; line-height: 0.6;
+      color: rgba(24,85,212,0.15); margin-bottom: 20px; display: block;
+    }
+    .test-stars { color: #f5a623; font-size: 0.85rem; margin-bottom: 14px; letter-spacing: 3px; }
+    .test-text { font-size: 0.93rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 28px; font-style: italic; }
+    .test-author { display: flex; align-items: center; gap: 14px; }
+    .test-avatar {
+      width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 700;
+      color: var(--white); font-size: 1.1rem; border: 2px solid var(--blue-light);
+    }
+    .test-name { font-size: 0.93rem; font-weight: 800; color: var(--navy); }
+    .test-role { font-size: 0.8rem; color: var(--blue); font-weight: 600; }
+
+    /* =========================================
+       FINAL CTA — BLUE
+    ========================================= */
+    #cta-final {
+      padding: 120px 0;
+      background: linear-gradient(145deg, var(--blue-dark) 0%, var(--blue) 50%, var(--blue-bright) 100%);
+      position: relative; overflow: hidden;
+    }
+    .cta-grid-bg {
+      position: absolute; inset: 0; opacity: 0.05;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .cta-inner { text-align: center; position: relative; z-index: 1; }
+    .cta-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .cta-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.8); }
+    .cta-inner h2 { font-size: clamp(2rem, 4vw, 3.2rem); color: var(--white); margin-bottom: 20px; }
+    .cta-inner p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 580px; margin: 0 auto 48px; line-height: 1.8; }
+    .cta-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+    .cta-features {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin-top: 52px;
+      padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .cta-feature { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: rgba(255,255,255,0.8); font-weight: 600; }
+    .cta-feature i { color: rgba(255,255,255,0.9); }
+
+    /* =========================================
+       CONTACT
+    ========================================= */
+    #contact {
+      padding: 120px 0;
+      background: var(--white);
+    }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+    .contact-info h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--navy); margin-bottom: 16px; }
+    .contact-info p { font-size: 0.97rem; color: var(--text-soft); line-height: 1.85; margin-bottom: 36px; }
+    .contact-details { display: flex; flex-direction: column; gap: 14px; }
+    .contact-detail {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px; background: var(--blue-pale);
+      border: 1.5px solid var(--border-blue); border-radius: var(--radius-md);
+      font-size: 0.9rem; color: var(--text-mid); transition: var(--transition);
+    }
+    .contact-detail:hover { border-color: var(--blue); background: var(--blue-light); }
+    .contact-detail i { color: var(--blue); width: 20px; text-align: center; font-size: 1rem; }
+    .contact-detail a { color: inherit; }
+    .contact-detail a:hover { color: var(--blue); }
+    .contact-form-wrap {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 44px; box-shadow: var(--shadow-card);
+      position: relative; overflow: hidden;
+    }
+    .contact-form-wrap::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--blue-dark));
+    }
+    .form-title { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .form-sub { font-size: 0.87rem; color: var(--text-soft); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 0.82rem; font-weight: 700; color: var(--text-mid); letter-spacing: 0.03em; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--blue-pale); border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 16px; color: var(--navy);
+      font-size: 0.92rem; transition: var(--transition); outline: none;
+      -webkit-appearance: none; appearance: none;
+    }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--white); color: var(--navy); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--blue); background: var(--blue-light); box-shadow: 0 0 0 3px rgba(24,85,212,0.1); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-lighter); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; justify-content: center; font-size: 1rem; padding: 16px; margin-top: 8px; }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    #footer { background: var(--navy-dark); }
+    .footer-main { padding: 80px 0 48px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+    .footer-brand p { font-size: 0.87rem; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 24px; max-width: 280px; }
+    .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .footer-logo-mark { display:none; }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-social {
+      width: 38px; height: 38px; border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); font-size: 0.9rem; transition: var(--transition);
+    }
+    .footer-social:hover { color: var(--white); border-color: var(--blue); background: rgba(24,85,212,0.2); }
+    .footer-col h5 { font-size: 0.82rem; font-weight: 800; color: var(--white); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: 0.87rem; color: rgba(255,255,255,0.5); }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 24px 0; }
+    .footer-bottom-inner { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.7; }
+    .footer-copy strong { color: rgba(255,255,255,0.65); }
+    .footer-legal { font-size: 0.78rem; color: rgba(255,255,255,0.25); text-align: right; }
+    .footer-tagline { font-size: 0.85rem; color: rgba(255,255,255,0.45); font-style: italic; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px; margin-top: 20px; line-height: 1.75; max-width: 700px; }
+    .footer-tagline strong { color: #93d0ff; }
+
+    /* =========================================
+       ANIMATIONS
+    ========================================= */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { display: none; }
+      .method-grid { grid-template-columns: 1fr; }
+      .authority-inner { grid-template-columns: 1fr; gap: 48px; }
+      .cases-grid { grid-template-columns: 1fr 1fr; }
+          .test-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      #header { top: 0; }
+      #announcement-bar { display: none; }
+      .nav-links { display: none; }
+      .nav-socials { display: none; }
+      .nav-cta .btn { display: none; }
+      .hamburger { display: flex; }
+      #hero { padding: 120px 0 80px; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .authority-stats { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom-inner { flex-direction: column; }
+      .footer-legal { text-align: left; }
+        .hero-cta { flex-direction: column; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+    }
+  
+    /* =========================================
+       METHODOLOGY v3 — FALLING ELEMENTS
+    ========================================= */
+    #methodology {
+      padding: 160px 0 180px;
+      background: #050d1f;
+      position: relative; overflow: hidden;
+    }
+
+    /* ── BACKGROUND GRID ── */
+    #methodology::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(24,85,212,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24,85,212,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* ── FLOATING BIG NUMBERS (parallax) ── */
+    .mf-num {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900; line-height: 1;
+      background: linear-gradient(180deg, rgba(24,85,212,0.18) 0%, transparent 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      user-select: none; pointer-events: none;
+      will-change: transform;
+    }
+    .mf-num-1 { font-size: 28vw; top: -4%; left: -6%; }
+    .mf-num-2 { font-size: 20vw; top: 30%; right: -4%; opacity: .7; }
+    .mf-num-3 { font-size: 16vw; bottom: -2%; left: 30%; opacity: .5; }
+
+    /* ── FLOATING CIRCLES ── */
+    .mf-circle {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      border: 1px solid rgba(24,85,212,0.25);
+      will-change: transform;
+    }
+    .mf-circle-1 { width: 500px; height: 500px; top: -150px; right: -150px; animation: mfSpin 30s linear infinite; }
+    .mf-circle-2 { width: 300px; height: 300px; bottom: 60px; left: -80px; animation: mfSpin 20s linear infinite reverse; }
+    .mf-circle-3 {
+      width: 200px; height: 200px; top: 40%; left: 50%;
+      border-color: rgba(30,106,240,0.2);
+      animation: mfPulse 4s ease-in-out infinite;
+    }
+    @keyframes mfSpin { to { transform: rotate(360deg); } }
+    @keyframes mfPulse { 0%,100%{ transform:scale(1); opacity:.3; } 50%{ transform:scale(1.2); opacity:.7; } }
+
+    /* ── HEADER ── */
+    .mf-header {
+      text-align: center; position: relative; z-index: 5;
+      margin-bottom: 100px;
+    }
+    .mf-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(24,85,212,0.15); border: 1px solid rgba(24,85,212,0.4);
+      color: #6fa8ff; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 7px 18px; border-radius: 100px; margin-bottom: 28px;
+    }
+    .mf-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6fa8ff; }
+    .mf-big-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900;
+      color: #fff; line-height: 1.1; margin-bottom: 20px;
+    }
+    .mf-big-title .word { display: inline-block; overflow: hidden; }
+    .mf-big-title .word span {
+      display: inline-block;
+      transform: translateY(110%);
+      transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .mf-big-title .word span.revealed { transform: translateY(0); }
+    .mf-big-title em { font-style: normal; color: #6fa8ff; }
+    .mf-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.5);
+      max-width: 580px; margin: 0 auto; line-height: 1.8;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.8s ease 0.5s;
+    }
+    .mf-sub.revealed { opacity: 1; transform: translateY(0); }
+
+    /* ── CARDS GRID ── */
+    .mf-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; position: relative; z-index: 5;
+      align-items: start;
+    }
+
+    /* ── SINGLE CARD ── */
+    .mf-card {
+      position: relative;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px; padding: 48px 36px 42px;
+      cursor: default; overflow: hidden;
+      transform: translateY(-80px) scale(0.95);
+      opacity: 0;
+      transition:
+        transform 0.8s cubic-bezier(0.16,1,0.3,1),
+        opacity   0.8s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease,
+        background 0.4s ease;
+    }
+    .mf-card.dropped {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .mf-card:hover {
+      background: rgba(24,85,212,0.08);
+      border-color: rgba(24,85,212,0.45);
+      box-shadow: 0 32px 80px rgba(24,85,212,0.25), 0 0 0 1px rgba(30,106,240,0.3);
+    }
+
+    /* glow top edge on hover */
+    .mf-card::before {
+      content: '';
+      position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
+      background: linear-gradient(90deg, transparent, #1E6AF0, transparent);
+      transform: scaleX(0); transform-origin: center;
+      transition: transform 0.5s ease;
+    }
+    .mf-card:hover::before { transform: scaleX(1); }
+
+    /* card inner glow */
+    .mf-card::after {
+      content: '';
+      position: absolute; inset: 0; border-radius: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(30,106,240,0.12) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .mf-card:hover::after { opacity: 1; }
+
+    /* ── CARD ELEMENTS ── */
+    .mf-step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(24,85,212,0.6);
+      margin-bottom: 28px; display: flex; align-items: center; gap: 10px;
+    }
+    .mf-step-num::before {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(24,85,212,0.4), transparent);
+    }
+    .mf-step-num::after {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: #1855D4; box-shadow: 0 0 10px rgba(24,85,212,0.8);
+    }
+
+    .mf-icon-wrap {
+      width: 64px; height: 64px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(24,85,212,0.2), rgba(30,106,240,0.08));
+      border: 1px solid rgba(24,85,212,0.3); border-radius: 18px;
+      font-size: 1.6rem; color: #6fa8ff; margin-bottom: 28px;
+      transition: all 0.4s ease; position: relative; z-index: 1;
+    }
+    .mf-card:hover .mf-icon-wrap {
+      background: linear-gradient(135deg, rgba(24,85,212,0.4), rgba(30,106,240,0.2));
+      border-color: #1E6AF0;
+      box-shadow: 0 0 30px rgba(24,85,212,0.4);
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .mf-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 800; color: #fff;
+      line-height: 1.2; margin-bottom: 18px;
+      position: relative; z-index: 1;
+    }
+    .mf-card-text {
+      font-size: 0.92rem; color: rgba(255,255,255,0.5);
+      line-height: 1.85; margin-bottom: 30px;
+      position: relative; z-index: 1;
+    }
+
+    /* tag pills */
+    .mf-tags { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+    .mf-tag-pill {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+      padding: 5px 12px; border-radius: 100px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+      transition: all 0.3s ease;
+    }
+    .mf-card:hover .mf-tag-pill {
+      background: rgba(24,85,212,0.2); border-color: rgba(30,106,240,0.4);
+      color: #6fa8ff;
+    }
+
+    /* card big background number */
+    .mf-bg-num {
+      position: absolute; bottom: -20px; right: 16px;
+      font-family: 'Playfair Display', serif; font-size: 8rem;
+      font-weight: 900; line-height: 1;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: all 0.4s ease;
+    }
+    .mf-card:hover .mf-bg-num {
+      background: linear-gradient(180deg, rgba(24,85,212,0.15) 0%, transparent 100%);
+      -webkit-background-clip: text; background-clip: text;
+    }
+
+    /* ── BOTTOM STAT BAR ── */
+    .mf-stat-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; margin-top: 70px; position: relative; z-index: 5;
+      background: rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .mf-stat-bar.revealed { opacity: 1; transform: translateY(0); }
+    .mf-stat {
+      background: rgba(5,13,31,0.8);
+      padding: 32px 28px; text-align: center;
+      transition: background 0.3s ease;
+    }
+    .mf-stat:hover { background: rgba(24,85,212,0.12); }
+    .mf-stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem; font-weight: 800; color: #fff;
+      line-height: 1; margin-bottom: 8px;
+    }
+    .mf-stat-lbl {
+      font-size: 0.75rem; color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .mf-grid { grid-template-columns: 1fr; }
+      .mf-stat-bar { grid-template-columns: 1fr 1fr; }
+      .mf-num-1, .mf-num-2, .mf-num-3 { display: none; }
+    }
+
+  
+    /* =========================================
+       ABOUT v2 — LINGUAGEM DO DIREITO
+    ========================================= */
+    #about {
+      padding: 0;
+      background: #f8f9ff;
+      overflow: hidden;
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 668fr 772fr;
+      min-height: 780px;
+    }
+    /* LEFT — dark panel */
+    .about-left {
+      background: linear-gradient(200deg, #040e2b 0%, #071840 55%, #082b7a 100%);
+      padding: 88px 80px 80px;
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .about-left::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #1E6AF0, rgba(24,85,212,.2));
+    }
+    .about-glow {
+      position: absolute; width: 460px; height: 360px;
+      left: -70px; top: 160px; border-radius: 50%;
+      background: rgba(24,85,212,.07);
+      filter: blur(90px); pointer-events: none;
+    }
+    .about-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(24,85,212,.18); border: 1px solid rgba(111,168,255,.45);
+      color: #6fa8ff; font-size: 10px; font-weight: 800;
+      letter-spacing: .2em; text-transform: uppercase;
+      padding: 7px 18px; border-radius: 100px;
+      width: fit-content; margin-bottom: 36px;
+    }
+    .about-tag::before { content:''; width:6px; height:6px; border-radius:50%; background:#6fa8ff; }
+    .about-headline { margin-bottom: 20px; }
+    .about-headline .line-plain {
+      display: block; font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem,3.8vw,3.25rem); font-weight: 700;
+      color: #fff; line-height: 1.15;
+    }
+    .about-headline .line-gradient {
+      display: block; font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem,3.8vw,3.25rem); font-weight: 700;
+      font-style: italic; line-height: 1.15;
+      background: linear-gradient(90deg, #6fa8ff, #1E6AF0);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-divider {
+      width: 56px; height: 4px; border-radius: 2px;
+      background: linear-gradient(90deg, #1E6AF0, rgba(24,85,212,.15));
+      margin: 24px 0 20px;
+    }
+    .about-desc {
+      font-size: 15px; color: rgba(174,196,234,.85);
+      line-height: 1.8; margin-bottom: 40px; max-width: 510px;
+    }
+    .about-pillars {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+      margin-bottom: 40px;
+    }
+    .about-pillar-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10);
+      border-radius: 16px; padding: 14px 14px 16px;
+      position: relative; overflow: hidden;
+      transition: all .35s ease;
+    }
+    .about-pillar-card:hover {
+      background: rgba(255,255,255,.07);
+      transform: translateY(-3px);
+    }
+    .about-pillar-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: #fff;
+      position: relative; z-index: 1;
+      transition: all .35s ease;
+    }
+    .about-pillar-card:hover .about-pillar-icon { transform: scale(1.1); }
+    /* glow behind icon */
+    .about-pillar-icon::before {
+      content: '';
+      position: absolute; inset: -8px; border-radius: 50%;
+      opacity: .35; filter: blur(10px); z-index: -1;
+      background: inherit;
+    }
+    /* per-pillar colors */
+    .about-pillar-card:nth-child(1) .about-pillar-icon {
+      background: linear-gradient(135deg, #1E6AF0, #1855D4);
+      box-shadow: 0 4px 14px rgba(30,106,240,.55);
+    }
+    .about-pillar-card:nth-child(1) .about-pillar-icon::before { background: #1E6AF0; }
+    .about-pillar-card:nth-child(2) .about-pillar-icon {
+      background: linear-gradient(135deg, #8745f5, #6620d4);
+      box-shadow: 0 4px 14px rgba(135,69,245,.55);
+    }
+    .about-pillar-card:nth-child(2) .about-pillar-icon::before { background: #8745f5; }
+    .about-pillar-card:nth-child(3) .about-pillar-icon {
+      background: linear-gradient(135deg, #10bb8f, #0d9470);
+      box-shadow: 0 4px 14px rgba(16,187,143,.55);
+    }
+    .about-pillar-card:nth-child(3) .about-pillar-icon::before { background: #10bb8f; }
+    .about-pillar-card:nth-child(4) .about-pillar-icon {
+      background: linear-gradient(135deg, #ff8c1a, #e66a00);
+      box-shadow: 0 4px 14px rgba(255,140,26,.55);
+    }
+    .about-pillar-card:nth-child(4) .about-pillar-icon::before { background: #ff8c1a; }
+    .about-pillar-title {
+      font-size: 12px; font-weight: 800; color: #fff;
+      margin-bottom: 5px;
+    }
+    .about-pillar-desc {
+      font-size: 10px; color: rgba(148,171,220,.85); line-height: 1.4;
+    }
+    .about-cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(90deg, #1E6AF0, #1855D4);
+      color: #fff; font-size: 14px; font-weight: 600;
+      padding: 15px 28px; border-radius: 12px;
+      text-decoration: none; transition: all .3s ease;
+      width: fit-content;
+    }
+    .about-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(24,85,212,.45);
+      color: #fff;
+    }
+
+    /* RIGHT — light panel */
+    .about-right {
+      padding: 76px 60px 76px 52px;
+      position: relative; overflow: hidden;
+      display: grid; grid-template-rows: auto auto auto;
+      gap: 24px; align-content: start;
+    }
+    .about-top-row { display: grid; grid-template-columns: 1fr auto; gap: 20px; }
+    .about-main-card {
+      background: #fff; border-radius: 22px; padding: 32px 28px;
+      box-shadow: 0 16px 48px rgba(7,24,64,.11);
+      position: relative; overflow: hidden;
+    }
+    .about-main-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #1E6AF0, rgba(24,85,212,.3));
+      border-radius: 22px 22px 0 0;
+    }
+    .about-card-eyebrow {
+      font-size: 10px; font-weight: 800; letter-spacing: .2em;
+      text-transform: uppercase; color: #728aad; margin-bottom: 8px;
+    }
+    .about-big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 76px; font-weight: 700; color: #071840; line-height: 1;
+      margin-bottom: 8px;
+    }
+    .about-card-sub { font-size: 13px; color: #6a84a7; }
+    .about-side-cards { display: flex; flex-direction: column; gap: 18px; }
+    .about-side-card {
+      border-radius: 18px; padding: 20px;
+      width: 200px;
+    }
+    .about-side-card.dark { background: #071840; }
+    .about-side-card.blue {
+      background: linear-gradient(135deg, #1E6AF0, #1855D4);
+    }
+    .about-side-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(24,85,212,.4); margin-bottom: 20px;
+    }
+    .about-side-title {
+      font-size: 16px; font-weight: 800; color: #fff; line-height: 1.35;
+    }
+    .about-side-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 8px;
+    }
+    .about-side-sub { font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.45; }
+    .about-quote-card {
+      background: #fff; border: 1px solid rgba(24,85,212,.1);
+      border-radius: 18px; padding: 22px 28px;
+      box-shadow: 0 8px 32px rgba(7,24,64,.07);
+      position: relative;
+    }
+    .about-quote-mark {
+      font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700;
+      color: rgba(24,85,212,.12); line-height: 1; display: block;
+      margin-bottom: -10px;
+    }
+    .about-quote-text {
+      font-size: 14px; color: #384e72; line-height: 1.75;
+    }
+    .about-metrics-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .about-metric-card {
+      background: #fff; border: 1px solid #dce6f5;
+      border-radius: 16px; padding: 18px 18px;
+    }
+    .about-metric-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700; color: #071840; margin-bottom: 6px;
+    }
+    .about-metric-lbl { font-size: 12px; color: #6a84a7; }
+    .about-float-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #071840; border-radius: 100px; padding: 12px 20px;
+      box-shadow: 0 8px 28px rgba(24,85,212,.4);
+      width: fit-content; margin-top: 4px;
+    }
+    .about-float-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #33e17f; flex-shrink: 0;
+    }
+    .about-float-badge span { font-size: 13px; font-weight: 600; color: #fff; }
+    .about-bg-num {
+      position: absolute; bottom: 20px; right: 20px;
+      font-family: 'Playfair Display', serif; font-size: 200px; font-weight: 700;
+      color: rgba(24,85,212,.03); line-height: 1; pointer-events: none;
+      user-select: none;
+    }
+
+    /* responsive */
+    @media(max-width: 960px) {
+      .about-layout { grid-template-columns: 1fr; }
+      .about-top-row { grid-template-columns: 1fr; }
+      .about-side-cards { flex-direction: row; }
+      .about-side-card { width: auto; flex: 1; }
+      .about-pillars { grid-template-columns: repeat(2,1fr); }
+      .about-bg-num { display: none; }
+    }
+
+  
+    .about-logo-block {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 36px;
+    }
+    .about-logo-img {
+      height: 48px; width: auto; display: block;
+    }
+    .about-logo-text-block { line-height: 1; }
+    .about-logo-wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem; font-weight: 700; color: #fff;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .about-logo-tagline {
+      font-size: 0.58rem; color: #6fa8ff;
+      letter-spacing: .22em; text-transform: uppercase;
+      font-weight: 600; margin-top: 4px; display: block;
+    }
+    .about-logo-divider {
+      width: 1px; height: 36px; background: rgba(255,255,255,.15); margin: 0 4px;
+    }
+
+  
+    /* =========================================
+       FLOATING TAGS SECTION
+    ========================================= */
+    #floating-tags {
+      background: #06101f;
+      padding: 80px 0 90px;
+      overflow: hidden;
+      position: relative;
+    }
+    #floating-tags::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(24,85,212,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .ft-inner {
+      position: relative;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    .ft-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 18px;
+      margin: 10px 0;
+      width: 100%;
+    }
+    .ft-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      cursor: default;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .ft-tag:hover {
+      transform: scale(1.08) rotate(0deg) !important;
+      z-index: 10;
+    }
+    /* white variant */
+    .ft-tag.light {
+      background: #ffffff;
+      color: #071840;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .ft-tag.light:hover { box-shadow: 0 8px 30px rgba(24,85,212,0.35); }
+    /* blue variant */
+    .ft-tag.blue {
+      background: #1855D4;
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(24,85,212,0.4);
+    }
+    .ft-tag.blue:hover { box-shadow: 0 8px 30px rgba(24,85,212,0.7); }
+    /* dark variant */
+    .ft-tag.dark {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.85);
+    }
+    .ft-tag.dark:hover { background: rgba(255,255,255,0.12); }
+    /* bright variant */
+    .ft-tag.bright {
+      background: #1E6AF0;
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(30,106,240,0.45);
+    }
+    /* icon inside tag */
+    .ft-tag i { font-size: 0.85rem; opacity: 0.85; }
+
+    
+
+  
+    /* =========================================
+       FLOATING TAGS — FALL ANIMATION
+    ========================================= */
+    /* Initial hidden state — tags start above viewport */
+    #floating-tags .ft-tag {
+      opacity: 0;
+      transform: translateY(-200px) rotate(var(--rot, 0deg)) scale(0.6);
+      transition: box-shadow .3s ease;
+      will-change: transform, opacity;
+    }
+
+    /* Once JS adds .ft-landed — play fall then bob */
+    #floating-tags .ft-tag.ft-landed {
+      animation:
+        ftDrop var(--dur, .7s) cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s) forwards,
+        ftBob  var(--bob,  5s) ease-in-out var(--bob-start, 1s) infinite;
+    }
+
+    @keyframes ftDrop {
+      0%   { opacity: 0; transform: translateY(-200px) rotate(calc(var(--rot,0deg)*2)) scale(0.5); }
+      55%  { opacity: 1; transform: translateY(16px)   rotate(var(--rot,0deg)) scale(1.04); }
+      75%  { opacity: 1; transform: translateY(-8px)   rotate(var(--rot,0deg)) scale(0.98); }
+      90%  { opacity: 1; transform: translateY(4px)    rotate(var(--rot,0deg)) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0px)    rotate(var(--rot,0deg)) scale(1); }
+    }
+
+    @keyframes ftBob {
+      0%,100% { transform: translateY(0px)  rotate(var(--rot,0deg)); }
+      40%     { transform: translateY(-8px) rotate(calc(var(--rot,0deg) + 1.5deg)); }
+      70%     { transform: translateY(5px)  rotate(calc(var(--rot,0deg) - 1deg)); }
+    }
+
+    #floating-tags .ft-tag.ft-landed:hover {
+      transform: translateY(-5px) scale(1.1) rotate(0deg) !important;
+      animation-play-state: paused !important;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     ANNOUNCEMENT BAR
+============================================================ -->
+<div id="announcement-bar">
+  <div class="bar-inner">
+    <span>🎯 Receba uma análise estratégica gratuita do posicionamento digital do seu escritório</span>
+    <button class="bar-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Solicitar Análise</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header id="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <!-- Logo -->
+      <a href="#hero" class="logo">
+        <div class="logo-text">
+          <div class="logo-name">ADVOCLIQUE</div>
+          <div class="logo-sub">Marketing Jurídico</div>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="nav-links">
+        <li><a href="#services">O que fazemos</a></li>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#about">Quem somos</a></li>
+        <li><a href="#services">Serviços</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+
+      <!-- Socials -->
+      <div class="nav-socials">
+        <a href="https://www.instagram.com/advoclique/" target="_blank" class="nav-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5553991962382" target="_blank" class="nav-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <!-- CTA -->
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-blue">Fale com um especialista</a>
+      </div>
+
+      <!-- Hamburger -->
+      <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobile-nav">
+  <span class="mobile-nav-close" onclick="toggleMobileNav()"><i class="fas fa-times"></i></span>
+  <a href="#services" onclick="toggleMobileNav()">O que fazemos</a>
+  <a href="#cases" onclick="toggleMobileNav()">Cases</a>
+  <a href="#about" onclick="toggleMobileNav()">Quem somos</a>
+  <a href="#services" onclick="toggleMobileNav()">Serviços</a>
+  <a href="#contact" onclick="toggleMobileNav()">Contato</a>
+  <a href="https://www.instagram.com/advoclique/" target="_blank">Instagram</a>
+  <a href="https://wa.me/5553991962382" target="_blank">WhatsApp</a>
+  <a href="#contact" class="btn btn-blue" style="margin-top:16px" onclick="toggleMobileNav()">Fale com um especialista</a>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-radial"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content fade-up">
+        <div class="hero-badge">
+          <i class="fas fa-balance-scale"></i>
+          Especialistas em Marketing Jurídico
+        </div>
+        <h1 class="hero-title">
+          Acelere o crescimento<br>
+          <span class="line-blue">do seu escritório</span>
+        </h1>
+        <p class="hero-subtitle">
+          Transformamos a presença digital de advogados e escritórios em
+          <strong>posicionamento estratégico, autoridade</strong> e oportunidades reais
+          — de forma ética e sustentável.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-white">
+            <i class="fas fa-arrow-right" style="color:var(--blue)"></i>
+            Quero atrair mais clientes
+          </a>
+          <a href="https://wa.me/5553991962382" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            Falar no WhatsApp
+          </a>
+        </div>
+        <div class="hero-proof">
+          <div class="hero-proof-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="hero-proof-text">
+            <strong>Escritórios de advocacia confiam na ADVOCLIQUE</strong>
+            para fortalecer sua presença digital e gerar oportunidades reais no mercado jurídico.
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero-visual fade-up" style="transition-delay:0.2s">
+        <div class="hero-main-card">
+          <div class="hero-card-label">Performance Digital Jurídica</div>
+          <div class="hero-metric-grid">
+            <div class="hero-metric">
+              <div class="hero-metric-val">+340%</div>
+              <div class="hero-metric-lbl">Alcance orgânico</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val">+180%</div>
+              <div class="hero-metric-lbl">Geração de leads</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val">4.8×</div>
+              <div class="hero-metric-lbl">Retorno em tráfego</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val">62%</div>
+              <div class="hero-metric-lbl">Redução no CAC</div>
+            </div>
+          </div>
+          <div class="hero-bar-wrap">
+            <div class="hero-bar-label">Crescimento acumulado do mês</div>
+            <div class="hero-bar"><div class="hero-bar-fill"></div></div>
+            <div class="hero-bar-pct">78% — acima da meta</div>
+          </div>
+        </div>
+        <div class="hero-float-card hero-float-1">
+          <div class="float-icon"><i class="fas fa-users"></i></div>
+          <div>
+            <div class="float-val">+50</div>
+            <div class="float-lbl">Novos clientes/mês</div>
+          </div>
+        </div>
+        <div class="hero-float-card hero-float-2">
+          <div class="float-val">⭐ 5.0</div>
+          <div class="float-lbl">Avaliação dos clientes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Role para baixo</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BRAND STRIP
+============================================================ -->
+
+<!-- ============================================================
+     FLOATING TAGS
+============================================================ -->
+<section id="floating-tags">
+  <div class="ft-inner">
+
+    <!-- ROW 1 -->
+    <div class="ft-row">
+      <span class="ft-tag light" style="--rot:-6deg; ">
+        <i class="fas fa-balance-scale"></i> Marketing Jurídico
+      </span>
+      <span class="ft-tag blue" style="--rot:4deg; ">
+        <i class="fab fa-google"></i> Google Ads
+      </span>
+      <span class="ft-tag dark" style="--rot:-3deg; ">
+        <i class="fas fa-gavel"></i> Advocacia Digital
+      </span>
+      <span class="ft-tag light" style="--rot:7deg; ">
+        <i class="fab fa-instagram"></i> Instagram
+      </span>
+      <span class="ft-tag blue" style="--rot:-5deg; ">
+        SEO Jurídico
+      </span>
+      <span class="ft-tag dark" style="--rot:3deg; ">
+        <i class="fas fa-briefcase"></i> Empresarial
+      </span>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="ft-row" style="margin-top:4px;">
+      <span class="ft-tag bright" style="--rot:5deg; ">
+        <i class="fab fa-whatsapp"></i> Funil WhatsApp
+      </span>
+      <span class="ft-tag light" style="--rot:-8deg; ">
+        <i class="fas fa-users"></i> Previdenciário
+      </span>
+      <span class="ft-tag blue" style="--rot:2deg; font-size:1.05rem; padding:14px 28px;">
+        <i class="fas fa-chart-line"></i> Performance
+      </span>
+      <span class="ft-tag dark" style="--rot:-4deg; ">
+        <i class="fas fa-file-contract"></i> Trabalhista
+      </span>
+      <span class="ft-tag light" style="--rot:9deg; ">
+        Meta Ads
+      </span>
+      <span class="ft-tag blue" style="--rot:-2deg; ">
+        <i class="fas fa-bullseye"></i> Tráfego Pago
+      </span>
+      <span class="ft-tag dark" style="--rot:6deg; ">
+        <i class="fas fa-home"></i> Imobiliário
+      </span>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="ft-row" style="margin-top:4px;">
+      <span class="ft-tag light" style="--rot:-5deg; ">
+        <i class="fas fa-heart"></i> Família
+      </span>
+      <span class="ft-tag dark" style="--rot:3deg; ">
+        <i class="fas fa-landmark"></i> Tributário
+      </span>
+      <span class="ft-tag bright" style="--rot:-7deg; font-size:1rem; padding:13px 26px;">
+        <i class="fas fa-rocket"></i> Autoridade Digital
+      </span>
+      <span class="ft-tag light" style="--rot:4deg; ">
+        <i class="fas fa-shield-alt"></i> Ética OAB
+      </span>
+      <span class="ft-tag blue" style="--rot:-3deg; ">
+        <i class="fas fa-search"></i> Cível
+      </span>
+      <span class="ft-tag dark" style="--rot:8deg; ">
+        <i class="fas fa-handshake"></i> Conversão
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<div id="brand-strip">
+  <div class="container">
+    <div class="strip-inner">
+      <span class="strip-label">Atendemos áreas como:</span>
+      <div class="strip-items">
+        <span class="strip-item">Previdenciário</span>
+        <span class="strip-item">Trabalhista</span>
+        <span class="strip-item">Cível</span>
+        <span class="strip-item">Família</span>
+        <span class="strip-item">Tributário</span>
+        <span class="strip-item">Empresarial</span>
+        <span class="strip-item">Imobiliário</span>
+        <span class="strip-item">Criminal</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     METHODOLOGY
+============================================================ -->
+<section id="methodology">
+
+  <!-- parallax big numbers -->
+  <div class="mf-num mf-num-1" data-speed="0.04">01</div>
+  <div class="mf-num mf-num-2" data-speed="-0.03">02</div>
+  <div class="mf-num mf-num-3" data-speed="0.02">03</div>
+
+  <!-- spinning circles -->
+  <div class="mf-circle mf-circle-1"></div>
+  <div class="mf-circle mf-circle-2"></div>
+  <div class="mf-circle mf-circle-3"></div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="mf-header">
+      <div class="mf-tag">Nossa Metodologia</div>
+      <h2 class="mf-big-title">
+        <span class="word"><span>Como</span></span>&#32;
+        <span class="word"><span>aceleramos</span></span>&#32;
+        <span class="word"><span>seus</span></span>&#32;
+        <span class="word"><span><em>resultados</em></span></span>
+      </h2>
+      <p class="mf-sub">Um processo estratégico e estruturado, desenvolvido exclusivamente para o universo jurídico — posicionamento, visibilidade e conversão.</p>
+    </div>
+
+    <!-- CARDS -->
+    <div class="mf-grid">
+
+      <!-- card 1 -->
+      <div class="mf-card" data-delay="0">
+        <div class="mf-bg-num">01</div>
+        <div class="mf-step-num">Etapa 01</div>
+        <div class="mf-icon-wrap"><i class="fas fa-chess-king"></i></div>
+        <h3 class="mf-card-title">Posicionamento</h3>
+        <p class="mf-card-text">Construímos a autoridade digital do advogado com identidade visual sólida, imagem profissional e presença estratégica nos canais onde seus clientes ideais estão.</p>
+        <div class="mf-tags">
+          <span class="mf-tag-pill">Identidade digital</span>
+          <span class="mf-tag-pill">Branding</span>
+          <span class="mf-tag-pill">Autoridade</span>
+          <span class="mf-tag-pill">Presença online</span>
+        </div>
+      </div>
+
+      <!-- card 2 (offset) -->
+      <div class="mf-card" data-delay="150" style="margin-top:48px">
+        <div class="mf-bg-num">02</div>
+        <div class="mf-step-num">Etapa 02</div>
+        <div class="mf-icon-wrap"><i class="fas fa-rocket"></i></div>
+        <h3 class="mf-card-title">Tráfego</h3>
+        <p class="mf-card-text">Campanhas inteligentes no Meta Ads e Google Ads para visibilidade qualificada, ampliar alcance e posicionar seu escritório como referência no nicho jurídico.</p>
+        <div class="mf-tags">
+          <span class="mf-tag-pill">Meta Ads</span>
+          <span class="mf-tag-pill">Google Ads</span>
+          <span class="mf-tag-pill">SEO Jurídico</span>
+          <span class="mf-tag-pill">Retargeting</span>
+        </div>
+      </div>
+
+      <!-- card 3 -->
+      <div class="mf-card" data-delay="300">
+        <div class="mf-bg-num">03</div>
+        <div class="mf-step-num">Etapa 03</div>
+        <div class="mf-icon-wrap"><i class="fas fa-handshake"></i></div>
+        <h3 class="mf-card-title">Conversão</h3>
+        <p class="mf-card-text">Funis de WhatsApp, landing pages de alta performance e copy jurídico persuasivo que transformam cliques em reuniões e contratos reais.</p>
+        <div class="mf-tags">
+          <span class="mf-tag-pill">Funil WhatsApp</span>
+          <span class="mf-tag-pill">Landing Pages</span>
+          <span class="mf-tag-pill">Automação</span>
+          <span class="mf-tag-pill">CRM</span>
+        </div>
+      </div>
+
+    </div><!-- /mf-grid -->
+
+    <!-- STAT BAR -->
+    <div class="mf-stat-bar">
+      <div class="mf-stat">
+        <div class="mf-stat-val" data-count="340" data-suffix="%">0%</div>
+        <div class="mf-stat-lbl">Aumento em tráfego</div>
+      </div>
+      <div class="mf-stat">
+        <div class="mf-stat-val" data-count="180" data-suffix="%">0%</div>
+        <div class="mf-stat-lbl">Mais leads por mês</div>
+      </div>
+      <div class="mf-stat">
+        <div class="mf-stat-val" data-count="62" data-suffix="%">0%</div>
+        <div class="mf-stat-lbl">Redução no CAC</div>
+      </div>
+      <div class="mf-stat">
+        <div class="mf-stat-val" data-count="48" data-suffix="×" data-decimal="true">0×</div>
+        <div class="mf-stat-lbl">ROAS médio</div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section id="services">
+  <div class="container">
+    <div class="services-header fade-up">
+      <div class="section-tag">Nossos Serviços</div>
+      <h2 class="section-title">Soluções completas para o <span class="highlight">marketing jurídico</span></h2>
+      <p class="section-sub">Tudo o que seu escritório precisa para crescer no digital — em um só lugar, com especialistas que falam a linguagem do Direito.</p>
+      <div class="divider-blue"></div>
+    </div>
+    <div class="services-grid fade-up">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-bullseye"></i></div>
+        <h4 class="service-title">Gestão de Tráfego Pago</h4>
+        <p class="service-desc">Campanhas no Meta Ads e Google Ads com segmentação precisa para o público jurídico, no momento e canal certos.</p>
+        <div class="service-benefit"><i class="fas fa-arrow-right"></i>Mais clientes qualificados, menos desperdício de verba</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-balance-scale"></i></div>
+        <h4 class="service-title">Marketing para Advogados</h4>
+        <p class="service-desc">Estratégias 100% alinhadas ao Código de Ética da OAB, respeitando os limites e maximizando resultados.</p>
+        <div class="service-benefit"><i class="fas fa-arrow-right"></i>Crescimento ético e dentro das normas da OAB</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-file-alt"></i></div>
+        <h4 class="service-title">Criação de Landing Pages</h4>
+        <p class="service-desc">Páginas de alta conversão com copy jurídico estratégico, design premium e foco em geração de contatos.</p>
+        <div class="service-benefit"><i class="fas fa-arrow-right"></i>Transforme visitas em consultas agendadas</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fab fa-instagram"></i></div>
+        <h4 class="service-title">Gestão de Instagram</h4>
+        <p class="service-desc">Conteúdo estratégico, editorial mensal, design exclusivo e copy jurídico para construir autoridade e engajar.</p>
+        <div class="service-benefit"><i class="fas fa-arrow-right"></i>Instagram como canal real de oportunidades</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-map-marked-alt"></i></div>
+        <h4 class="service-title">Posicionamento Jurídico</h4>
+        <p class="service-desc">Estratégia completa de posicionamento da marca jurídica — da identidade ao discurso, construindo autoridade no nicho.</p>
+        <div class="service-benefit"><i class="fas fa-arrow-right"></i>Seja lembrado quando o cliente precisar</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-users"></i></div>
+        <h4 class="service-title">Geração de Leads</h4>
+        <p class="service-desc">Sistema completo de atração de leads jurídicos qualificados por área, com entrega direta no WhatsApp do advogado.</p>
+        <div class="service-benefit"><i class="fas fa-arrow-right"></i>Leads prontos para conversa e contratação</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+        <h4 class="service-title">Consultoria Digital</h4>
+        <p class="service-desc">Diagnóstico completo do posicionamento digital do escritório, mapa de oportunidades e plano de ação estratégico.</p>
+        <div class="service-benefit"><i class="fas fa-arrow-right"></i>Clareza total sobre onde e como crescer</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fab fa-whatsapp"></i></div>
+        <h4 class="service-title">Funil para WhatsApp</h4>
+        <p class="service-desc">Estruturação completa da jornada do lead — do primeiro clique até a consulta agendada via WhatsApp.</p>
+        <div class="service-benefit"><i class="fas fa-arrow-right"></i>Conversas que evoluem para contratos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AUTHORITY — DARK
+============================================================ -->
+<section id="authority">
+  <div class="authority-glow"></div>
+  <div class="container">
+    <div class="authority-inner">
+      <div class="authority-content fade-up">
+        <div class="section-tag" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);">
+          <span style="background:rgba(255,255,255,0.8);width:6px;height:6px;border-radius:50%;display:inline-block;"></span>
+          Por que a ADVOCLIQUE
+        </div>
+        <h2 class="section-title-white">Por que somos diferentes<br>de uma agência comum</h2>
+        <div class="divider-white"></div>
+        <div class="authority-list">
+          <div class="authority-item">
+            <div class="authority-item-icon"><i class="fas fa-gavel"></i></div>
+            <div>
+              <h4>Especialização no mercado jurídico</h4>
+              <p>Conhecemos a linguagem, os desafios e as regras da advocacia. Não adaptamos — criamos estratégias feitas para advogados.</p>
+            </div>
+          </div>
+          <div class="authority-item">
+            <div class="authority-item-icon"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <h4>Foco em geração de oportunidades reais</h4>
+              <p>Nosso trabalho não se encerra em curtidas e seguidores. Cada ação é calibrada para gerar conversas e novos clientes.</p>
+            </div>
+          </div>
+          <div class="authority-item">
+            <div class="authority-item-icon"><i class="fas fa-handshake"></i></div>
+            <div>
+              <h4>Atendimento próximo e consultivo</h4>
+              <p>Somos parceiros estratégicos do seu escritório, não fornecedores. Sua evolução digital é tratada com atenção e compromisso.</p>
+            </div>
+          </div>
+          <div class="authority-item">
+            <div class="authority-item-icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <h4>Comunicação ética e conforme a OAB</h4>
+              <p>Cada peça, post e campanha respeita rigorosamente o Código de Ética da Ordem dos Advogados do Brasil.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="authority-stats fade-up" style="transition-delay:0.2s">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-chess"></i></div>
+          <div class="stat-val">Estratégia<br>100% Jurídica</div>
+          <div class="stat-lbl">Metodologia exclusiva para o mercado do Direito</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-headset"></i></div>
+          <div class="stat-val">Atendimento<br>Personalizado</div>
+          <div class="stat-lbl">Cada escritório tem sua própria estratégia</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-seedling"></i></div>
+          <div class="stat-val">Crescimento<br>Sustentável</div>
+          <div class="stat-lbl">Construção de presença digital com propósito</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+          <div class="stat-val">Performance<br>Orientada</div>
+          <div class="stat-lbl">Métricas claras e relatórios transparentes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CASES
+============================================================ -->
+<section id="cases">
+  <div class="container">
+    <div class="cases-header fade-up">
+      <div class="section-tag">Cases de Sucesso</div>
+      <h2 class="section-title">Resultados que falam por si</h2>
+      <p class="section-sub">Veja como ajudamos advogados e escritórios a fortalecer sua presença digital e gerar mais oportunidades com estratégia, posicionamento e performance.</p>
+    </div>
+    <div class="cases-grid fade-up">
+      <div class="case-card">
+        <span class="case-badge">Direito Previdenciário</span>
+        <h4 class="case-title">Escritório conquista presença regional forte em benefícios do INSS</h4>
+        <p class="case-desc">Com gestão de tráfego pago e funil para WhatsApp, o escritório passou a receber consultas diárias de pessoas que antes nem sabiam do serviço disponível na sua cidade.</p>
+        <div class="case-metrics">
+          <div class="case-metric">
+            <div class="case-metric-val">+210%</div>
+            <div class="case-metric-lbl">Leads mensais</div>
+          </div>
+          <div class="case-sep"></div>
+          <div class="case-metric">
+            <div class="case-metric-val">4.2×</div>
+            <div class="case-metric-lbl">ROAS em anúncios</div>
+          </div>
+          <div class="case-sep"></div>
+          <div class="case-metric">
+            <div class="case-metric-val">3 meses</div>
+            <div class="case-metric-lbl">Para ver resultado</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-badge">Direito de Família</span>
+        <h4 class="case-title">Advogada constrói autoridade digital e agenda lotada pelo Instagram</h4>
+        <p class="case-desc">Após estratégia de conteúdo, identidade visual premium e gestão profissional do Instagram, a advogada se tornou referência na sua cidade e passou a ser encontrada organicamente.</p>
+        <div class="case-metrics">
+          <div class="case-metric">
+            <div class="case-metric-val">+580%</div>
+            <div class="case-metric-lbl">Seguidores reais</div>
+          </div>
+          <div class="case-sep"></div>
+          <div class="case-metric">
+            <div class="case-metric-val">18</div>
+            <div class="case-metric-lbl">Contratos/mês</div>
+          </div>
+          <div class="case-sep"></div>
+          <div class="case-metric">
+            <div class="case-metric-val">100%</div>
+            <div class="case-metric-lbl">Via digital</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-badge">Direito Empresarial</span>
+        <h4 class="case-title">Escritório full-service escala operação com marketing digital completo</h4>
+        <p class="case-desc">Com posicionamento estratégico, landing pages e campanhas segmentadas para empresas, o escritório expandiu para novo segmento e aumentou significativamente o ticket médio.</p>
+        <div class="case-metrics">
+          <div class="case-metric">
+            <div class="case-metric-val">+160%</div>
+            <div class="case-metric-lbl">Faturamento</div>
+          </div>
+          <div class="case-sep"></div>
+          <div class="case-metric">
+            <div class="case-metric-val">3×</div>
+            <div class="case-metric-lbl">Ticket médio</div>
+          </div>
+          <div class="case-sep"></div>
+          <div class="case-metric">
+            <div class="case-metric-val">60 dias</div>
+            <div class="case-metric-lbl">Para escalar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about">
+  <div class="about-layout">
+
+    <!-- ── LEFT DARK PANEL ── -->
+    <div class="about-left">
+      <div class="about-glow"></div>
+
+      <!-- LOGO -->
+      <div class="about-logo-block">
+        <img src="data:image/png;base64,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" alt="ADVOCLIQUE" class="about-logo-img">
+        <div class="about-logo-divider"></div>
+        <div class="about-logo-text-block">
+          <div class="about-logo-wordmark">ADVOCLIQUE</div>
+          <span class="about-logo-tagline">Marketing Jurídico</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="about-tag">Quem Somos</div>
+
+        <div class="about-headline">
+          <span class="line-plain">A agência que</span>
+          <span class="line-gradient">entende o Direito</span>
+          <span class="line-plain">como ninguém.</span>
+        </div>
+
+        <div class="about-divider"></div>
+
+        <p class="about-desc">Nascemos para preencher um espaço real: especialistas em marketing que falam a língua da advocacia, respeitando a ética e gerando resultados concretos.</p>
+
+        <div class="about-pillars">
+          <div class="about-pillar-card">
+            <div class="about-pillar-icon"><i class="fas fa-eye"></i></div>
+            <div class="about-pillar-title">Visibilidade</div>
+            <div class="about-pillar-desc">Onde seus clientes buscam</div>
+          </div>
+          <div class="about-pillar-card">
+            <div class="about-pillar-icon"><i class="fas fa-star"></i></div>
+            <div class="about-pillar-title">Autoridade</div>
+            <div class="about-pillar-desc">Confiança antes do contato</div>
+          </div>
+          <div class="about-pillar-card">
+            <div class="about-pillar-icon"><i class="fas fa-comment-dots"></i></div>
+            <div class="about-pillar-title">Relação</div>
+            <div class="about-pillar-desc">Nutrição contínua de leads</div>
+          </div>
+          <div class="about-pillar-card">
+            <div class="about-pillar-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="about-pillar-title">Performance</div>
+            <div class="about-pillar-desc">ROI mensurável e claro</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#contact" class="about-cta-btn">
+        Conheça nossa história <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- ── RIGHT LIGHT PANEL ── -->
+    <div class="about-right">
+      <div class="about-bg-num">03</div>
+
+      <!-- top row: big stat + side cards -->
+      <div class="about-top-row">
+        <div class="about-main-card fade-up">
+          <div class="about-card-eyebrow">Escritórios atendidos</div>
+          <div class="about-big-num">+120</div>
+          <div class="about-card-sub">escritórios confiam em nossas estratégias</div>
+        </div>
+        <div class="about-side-cards">
+          <div class="about-side-card dark fade-up" style="transition-delay:.1s">
+            <div class="about-side-icon"></div>
+            <div class="about-side-title">Marketing<br>Ético</div>
+          </div>
+          <div class="about-side-card blue fade-up" style="transition-delay:.2s">
+            <div class="about-side-num">100%</div>
+            <div class="about-side-sub">Foco no<br>mercado jurídico</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- quote -->
+      <div class="about-quote-card fade-up" style="transition-delay:.15s">
+        <span class="about-quote-mark">❝</span>
+        <p class="about-quote-text">Entendemos as restrições do Código de Ética da OAB e sabemos como crescer dentro delas — com estratégia, autoridade e sem atalhos.</p>
+      </div>
+
+      <!-- metrics -->
+      <div class="about-metrics-row fade-up" style="transition-delay:.25s">
+        <div class="about-metric-card">
+          <div class="about-metric-val">+5 anos</div>
+          <div class="about-metric-lbl">no mercado jurídico</div>
+        </div>
+        <div class="about-metric-card">
+          <div class="about-metric-val">98%</div>
+          <div class="about-metric-lbl">satisfação dos clientes</div>
+        </div>
+        <div class="about-metric-card">
+          <div class="about-metric-val">60 dias</div>
+          <div class="about-metric-lbl">para 1ºs resultados</div>
+        </div>
+      </div>
+
+      <!-- badge -->
+      <div class="about-float-badge fade-up" style="transition-delay:.3s">
+        <div class="about-float-badge-dot"></div>
+        <span>Jurídico especializado</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="test-header fade-up">
+      <div class="section-tag">Depoimentos</div>
+      <h2 class="section-title">O que dizem nossos clientes</h2>
+      <p class="section-sub" style="margin:0 auto">Advogados e escritórios reais que transformaram sua presença digital com a ADVOCLIQUE.</p>
+    </div>
+    <div class="test-grid fade-up">
+      <div class="test-card">
+        <span class="test-quote-mark">"</span>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">Antes da ADVOCLIQUE, eu tinha um Instagram no automático e zero retorno. Hoje recebo consultas todos os dias de pessoas que me encontraram pelo digital. A estratégia funciona de verdade para advogados — e respeita tudo que a OAB determina.</p>
+        <div class="test-author">
+          <div class="test-avatar">DR</div>
+          <div>
+            <div class="test-name">Dra. Renata Menezes</div>
+            <div class="test-role">Advogada — Direito de Família</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <span class="test-quote-mark">"</span>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">Investimos em tráfego pago com a ADVOCLIQUE e em 60 dias já tínhamos um fluxo constante de leads qualificados chegando no WhatsApp do escritório. A diferença para uma agência comum é que eles entendem profundamente o público jurídico.</p>
+        <div class="test-author">
+          <div class="test-avatar">GA</div>
+          <div>
+            <div class="test-name">Dr. Gustavo Almeida</div>
+            <div class="test-role">Sócio — Escritório GCA Advocacia</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <span class="test-quote-mark">"</span>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">Nossa especialidade é direito previdenciário e precisávamos de alguém que entendesse esse nicho. A ADVOCLIQUE criou uma estratégia cirúrgica: landing page, anúncios segmentados e funil pelo WhatsApp. O resultado superou nossas expectativas.</p>
+        <div class="test-author">
+          <div class="test-avatar">CP</div>
+          <div>
+            <div class="test-name">Dra. Camila Pinheiro</div>
+            <div class="test-role">Advogada — Direito Previdenciário</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA
+============================================================ -->
+<section id="cta-final">
+  <div class="cta-grid-bg"></div>
+  <div class="container">
+    <div class="cta-inner fade-up">
+      <div class="cta-tag">Próximo passo</div>
+      <h2 class="section-title-white">
+        Dê o próximo passo para transformar<br>sua advocacia em uma <span style="color:#93d0ff">marca forte no digital</span>
+      </h2>
+      <p>Seu escritório pode crescer com mais estratégia, posicionamento e presença digital. A ADVOCLIQUE está pronta para criar a solução certa para o seu momento.</p>
+      <div class="cta-buttons">
+        <a href="#contact" class="btn btn-white" style="padding:16px 36px;font-size:1rem;">
+          <i class="fas fa-calendar-alt" style="color:var(--blue)"></i>
+          Falar com um especialista
+        </a>
+        <a href="https://wa.me/5553991962382" target="_blank" class="btn btn-whatsapp" style="padding:16px 36px;font-size:1rem;">
+          <i class="fab fa-whatsapp"></i>
+          Solicitar diagnóstico gratuito
+        </a>
+      </div>
+      <div class="cta-features">
+        <div class="cta-feature"><i class="fas fa-check-circle"></i>Sem compromisso</div>
+        <div class="cta-feature"><i class="fas fa-check-circle"></i>Análise personalizada</div>
+        <div class="cta-feature"><i class="fas fa-check-circle"></i>Especialistas no mercado jurídico</div>
+        <div class="cta-feature"><i class="fas fa-check-circle"></i>Estratégia dentro das normas OAB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info fade-up">
+        <div class="section-tag">Contato</div>
+        <h2>Fale com a ADVOCLIQUE</h2>
+        <div class="divider-blue"></div>
+        <p>Receba um diagnóstico estratégico e personalizado para o posicionamento digital do seu escritório. Nossa equipe está pronta para entender seus objetivos e apresentar o melhor caminho.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/5553991962382" target="_blank">+55 53 9196-2382</a>
+          </div>
+          <div class="contact-detail">
+            <i class="fab fa-instagram"></i>
+            <a href="https://www.instagram.com/advoclique/" target="_blank">@advoclique</a>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-building"></i>
+            <span>CNPJ: 60.294.703/0001-00</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-clock"></i>
+            <span>Atendimento: Segunda a Sexta, 9h às 18h</span>
+          </div>
+        </div>
+        <div style="margin-top:28px;padding:22px;background:var(--blue-pale);border:1.5px solid var(--border-blue);border-radius:var(--radius-md);">
+          <div style="font-size:0.75rem;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;font-weight:800;margin-bottom:8px;">Resposta garantida em até 24h</div>
+          <p style="font-size:0.87rem;color:var(--text-soft);line-height:1.75;">Após o envio, nossa equipe entrará em contato para agendar sua análise estratégica gratuita do posicionamento digital do escritório.</p>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap fade-up" style="transition-delay:0.2s">
+        <h3 class="form-title">Solicite seu diagnóstico estratégico</h3>
+        <p class="form-sub">Preencha o formulário e receba uma análise personalizada para o seu escritório.</p>
+        <form id="contact-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Nome *</label>
+              <input type="text" id="fname" name="fname" placeholder="Seu nome" required/>
+            </div>
+            <div class="form-group">
+              <label for="lname">Sobrenome *</label>
+              <input type="text" id="lname" name="lname" placeholder="Seu sobrenome" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" placeholder="seuemail@escritorio.com.br" required/>
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefone / WhatsApp *</label>
+            <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000" required/>
+          </div>
+          <div class="form-group">
+            <label for="area">Área de atuação *</label>
+            <select id="area" name="area" required>
+              <option value="" disabled selected>Selecione sua área de atuação</option>
+              <option>Direito Civil</option>
+              <option>Direito de Família</option>
+              <option>Direito Previdenciário</option>
+              <option>Direito Trabalhista</option>
+              <option>Direito Empresarial</option>
+              <option>Direito Tributário</option>
+              <option>Direito Imobiliário</option>
+              <option>Direito Criminal</option>
+              <option>Direito do Consumidor</option>
+              <option>Full-Service / Diversas áreas</option>
+              <option>Outra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Mensagem</label>
+            <textarea id="message" name="message" placeholder="Conte-nos sobre seu escritório, objetivos e principais desafios no digital..." rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn-blue form-submit">
+            <i class="fas fa-paper-plane"></i>
+            Enviar e solicitar diagnóstico
+          </button>
+        </form>
+        <div id="form-success" style="display:none;text-align:center;padding:40px 0;">
+          <div style="width:64px;height:64px;background:var(--blue-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem;color:var(--blue);">✓</div>
+          <h4 style="font-size:1.2rem;color:var(--navy);margin-bottom:10px;font-family:'Playfair Display',serif;">Mensagem enviada com sucesso!</h4>
+          <p style="font-size:0.9rem;color:var(--text-soft);">Nossa equipe entrará em contato em até 24h para agendar sua análise estratégica gratuita.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer id="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-text">
+              <div class="logo-name-white">ADVOCLIQUE</div>
+              <div class="logo-sub-white">Marketing Jurídico</div>
+            </div>
+          </div>
+          <p>Especialistas em marketing para advogados e escritórios. Transformamos presença digital em posicionamento, autoridade e oportunidades reais.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/advoclique/" target="_blank" class="footer-social" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5553991962382" target="_blank" class="footer-social" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Navegação</h5>
+          <ul>
+            <li><a href="#about">Sobre nós</a></li>
+            <li><a href="#services">Serviços</a></li>
+            <li><a href="#cases">Cases</a></li>
+            <li><a href="#contact">Contato</a></li>
+            <li><a href="https://www.instagram.com/advoclique/" target="_blank">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Serviços</h5>
+          <ul>
+            <li><a href="#services">Tráfego Pago</a></li>
+            <li><a href="#services">Gestão de Instagram</a></li>
+            <li><a href="#services">Landing Pages</a></li>
+            <li><a href="#services">Funil WhatsApp</a></li>
+            <li><a href="#services">Consultoria Digital</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <ul>
+            <li>
+              <a href="https://wa.me/5553991962382" target="_blank">
+                <i class="fab fa-whatsapp" style="color:#93d0ff;margin-right:6px;"></i>+55 53 9196-2382
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/advoclique/" target="_blank">
+                <i class="fab fa-instagram" style="color:#93d0ff;margin-right:6px;"></i>@advoclique
+              </a>
+            </li>
+            <li style="color:rgba(255,255,255,0.35);font-size:0.84rem;">CNPJ: 60.294.703/0001-00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-tagline">
+        Se você chegou até aqui, é porque entende que <strong>posicionamento também gera crescimento</strong>. A ADVOCLIQUE trabalha para transformar presença digital em oportunidades reais — com estratégia, ética e compromisso com os resultados do seu escritório.
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-inner">
+        <div class="footer-copy">
+          © 2025 <strong>ADVOCLIQUE</strong> — Agência de Marketing Jurídico. Todos os direitos reservados.<br>
+          <span style="font-size:0.77rem;color:rgba(255,255,255,0.2);">CNPJ: 60.294.703/0001-00</span>
+        </div>
+        <div class="footer-legal">
+          Desenvolvido com estratégia e propósito<br>
+          <span style="color:#93d0ff;font-size:0.8rem;">ADVOCLIQUE © 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ----- Header scroll ----- */
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  /* ----- Mobile Nav ----- */
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    nav.classList.toggle('open');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  }
+
+  /* ----- Intersection Observer (fade-up) ----- */
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  /* ----- Form submit (redirect to WhatsApp) ----- */
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const fname = document.getElementById('fname').value;
+    const lname = document.getElementById('lname').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const area  = document.getElementById('area').value;
+    const msg   = document.getElementById('message').value;
+
+    const waText = encodeURIComponent(
+      `Olá! Vim pelo site da ADVOCLIQUE e gostaria de solicitar um diagnóstico estratégico.\n\n` +
+      `*Nome:* ${fname} ${lname}\n` +
+      `*E-mail:* ${email}\n` +
+      `*Telefone:* ${phone}\n` +
+      `*Área de atuação:* ${area}\n` +
+      `*Mensagem:* ${msg || 'Sem mensagem adicional.'}`
+    );
+
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+    setTimeout(() => window.open(`https://wa.me/5553991962382?text=${waText}`, '_blank'), 800);
+  }
+
+  /* ----- Active nav ----- */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 120) current = sec.id; });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      if (link.getAttribute('href') === '#' + current) link.style.color = 'var(--blue)';
+    });
+  });
+
+  /* ----- Phone mask ----- */
+  document.getElementById('phone').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length > 11) v = v.slice(0,11);
+    if (v.length > 6) this.value = '(' + v.slice(0,2) + ') ' + v.slice(2,7) + '-' + v.slice(7);
+    else if (v.length > 2) this.value = '(' + v.slice(0,2) + ') ' + v.slice(2);
+    else if (v.length > 0) this.value = '(' + v;
+  });
+
+  
+
+
+  /* ── METHODOLOGY v3 — SCROLL REVEAL + PARALLAX ── */
+  (function(){
+    /* --- word reveal on title --- */
+    function revealWords() {
+      const title = document.querySelector('.mf-big-title');
+      if (!title) return;
+      const words = title.querySelectorAll('.word span');
+      words.forEach((w, i) => {
+        setTimeout(() => w.classList.add('revealed'), 200 + i * 140);
+      });
+      const sub = document.querySelector('.mf-sub');
+      if (sub) setTimeout(() => sub.classList.add('revealed'), 200 + words.length * 140);
+    }
+
+    /* --- card drop on scroll --- */
+    function dropCards() {
+      const cards = document.querySelectorAll('.mf-card');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const delay = parseInt(e.target.dataset.delay || 0);
+            setTimeout(() => e.target.classList.add('dropped'), delay);
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      cards.forEach(c => obs.observe(c));
+    }
+
+    /* --- stat bar reveal + counter --- */
+    function revealStats() {
+      const bar = document.querySelector('.mf-stat-bar');
+      if (!bar) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('revealed');
+            e.target.querySelectorAll('[data-count]').forEach(el => {
+              const target = parseInt(el.dataset.count);
+              const suffix = el.dataset.suffix || '';
+              const decimal = el.dataset.decimal === 'true';
+              let cur = 0;
+              const steps = 50;
+              const inc = target / steps;
+              const iv = setInterval(() => {
+                cur = Math.min(cur + inc, target);
+                el.textContent = (decimal ? (cur/10).toFixed(1) : '+' + Math.round(cur)) + suffix;
+                if (cur >= target) clearInterval(iv);
+              }, 30);
+            });
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      obs.observe(bar);
+    }
+
+    /* --- header reveal --- */
+    function revealHeader() {
+      const hdr = document.querySelector('.mf-header');
+      if (!hdr) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { revealWords(); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.3 });
+      obs.observe(hdr);
+    }
+
+    /* --- mouse parallax on floating numbers --- */
+    function initParallax() {
+      const nums = document.querySelectorAll('.mf-num[data-speed]');
+      document.getElementById('methodology').addEventListener('mousemove', (ev) => {
+        const rect = ev.currentTarget.getBoundingClientRect();
+        const mx = (ev.clientX - rect.left - rect.width/2);
+        const my = (ev.clientY - rect.top  - rect.height/2);
+        nums.forEach(n => {
+          const s = parseFloat(n.dataset.speed);
+          n.style.transform = `translate(${mx*s}px, ${my*s}px)`;
+        });
+      });
+    }
+
+    /* init */
+    revealHeader();
+    dropCards();
+    revealStats();
+    if (document.getElementById('methodology')) initParallax();
+  })();
+
+
+  
+
+
+  /* ── FLOATING TAGS: FALL FROM TOP ── */
+  (function(){
+    const section = document.getElementById('floating-tags');
+    if (!section) return;
+
+    const tags = section.querySelectorAll('.ft-tag');
+
+    // Assign unique timing to each tag
+    tags.forEach(function(tag, i) {
+      const row   = Math.floor(i / 6);
+      const col   = i % 6;
+      const delay = (row * 0.10 + col * 0.07).toFixed(2);
+      const dur   = (0.5 + (i % 5) * 0.06).toFixed(2);
+      const bob   = (4 + (i % 4) * 0.8).toFixed(1);
+      const bobStart = (parseFloat(delay) + parseFloat(dur) + 0.1).toFixed(2);
+
+      tag.style.setProperty('--delay',     delay    + 's');
+      tag.style.setProperty('--dur',       dur      + 's');
+      tag.style.setProperty('--bob',       bob      + 's');
+      tag.style.setProperty('--bob-start', bobStart + 's');
+    });
+
+    // Trigger when section is visible
+    var triggered = false;
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting && !triggered) {
+          triggered = true;
+          tags.forEach(function(tag) {
+            tag.classList.add('ft-landed');
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+
+    obs.observe(section);
+  })();
+
+</script>
+</body>
+</html>
